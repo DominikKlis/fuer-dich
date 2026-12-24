@@ -20,9 +20,10 @@ body{--fern:color-mix(in srgb,var(--h4) 62%,var(--f1));--ufer:color-mix(in srgb,
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#ede7ea;color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 /* iPhone: --kopf ist ein Streifen Bild über dem Anfang. Die Seite startet darunter, so liegt er hinter Uhr und Statusleiste */
-:root{--kopf:0px}@supports (-webkit-touch-callout:none){:root{--kopf:64px}}
+/* --tief: 100lvh endet auf dem iPhone mitten hinter der unteren Leiste, deshalb geht das Bild noch ein Stück weiter */
+:root{--kopf:0px;--tief:0px}@supports (-webkit-touch-callout:none){:root{--kopf:64px;--tief:110px}}
 /* Beim Puzzle kein overflow:hidden: Safari schneidet die Seite sonst an der unteren Leiste ab. Gescrollt wird trotzdem nicht (touch-action, oben()) */
-body.zu{height:calc(var(--kopf) + 100lvh)}.zu #danach{display:none}.zu,.zu :is(#szene,#umschlag){touch-action:none}html:has(.zu){overscroll-behavior:none;scrollbar-width:none}
+body.zu{height:calc(var(--kopf) + 100lvh + var(--tief))}.zu #danach{display:none}.zu,.zu :is(#szene,#umschlag){touch-action:none}html:has(.zu){overscroll-behavior:none;scrollbar-width:none}
 h1,h2,p,dl,dd,ul{margin:0}p{text-wrap:pretty}
 h1,h2{font-family:var(--mincho);font-weight:500;text-wrap:balance}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -31,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Umschlag */
 /* absolute statt fixed: Safari färbt seine Leisten sonst erst nach dem Umschlag und springt dann auf den body */
-#umschlag{position:absolute;inset:0 0 auto;z-index:9;width:100%;height:calc(var(--kopf) + 100lvh);overflow:hidden}
+#umschlag{position:absolute;inset:0 0 auto;z-index:9;width:100%;height:calc(var(--kopf) + 100lvh + var(--tief));overflow:hidden}
 .blatt{position:absolute;inset-block:0;transition:transform .8s cubic-bezier(.3,0,.1,1)}
 .auf .blatt{transition:transform 1.25s cubic-bezier(.65,0,.12,1) .42s}.auf .r{transition-delay:.5s}
 .r{inset-inline:0;background:linear-gradient(90deg,#1a123000 70%,#1a123066),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23a98a55' stroke-width='0.9'%3E%3Ccircle cx='0' cy='0' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='0' r='23'/%3E%3Ccircle cx='0' cy='0' r='17'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='48' cy='0' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='0' r='23'/%3E%3Ccircle cx='48' cy='0' r='17'/%3E%3Ccircle cx='48' cy='0' r='11'/%3E%3Ccircle cx='48' cy='0' r='5'/%3E%3Ccircle cx='24' cy='12' r='24' fill='%2333284f'/%3E%3Ccircle cx='24' cy='12' r='23'/%3E%3Ccircle cx='24' cy='12' r='17'/%3E%3Ccircle cx='24' cy='12' r='11'/%3E%3Ccircle cx='24' cy='12' r='5'/%3E%3Ccircle cx='0' cy='24' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='24' r='23'/%3E%3Ccircle cx='0' cy='24' r='17'/%3E%3Ccircle cx='0' cy='24' r='11'/%3E%3Ccircle cx='0' cy='24' r='5'/%3E%3Ccircle cx='48' cy='24' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='24' r='23'/%3E%3Ccircle cx='48' cy='24' r='17'/%3E%3Ccircle cx='48' cy='24' r='11'/%3E%3Ccircle cx='48' cy='24' r='5'/%3E%3Ccircle cx='24' cy='36' r='24' fill='%2333284f'/%3E%3Ccircle cx='24' cy='36' r='23'/%3E%3Ccircle cx='24' cy='36' r='17'/%3E%3Ccircle cx='24' cy='36' r='11'/%3E%3Ccircle cx='24' cy='36' r='5'/%3E%3Ccircle cx='0' cy='48' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='48' r='23'/%3E%3Ccircle cx='0' cy='48' r='17'/%3E%3Ccircle cx='0' cy='48' r='11'/%3E%3Ccircle cx='0' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='48' r='23'/%3E%3Ccircle cx='48' cy='48' r='17'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 24px}
@@ -53,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Bild und Puzzle */
 /* lvh: das Bild läuft unter Safaris unterer Leiste weiter; --unter ist der Teil dahinter, dort liegt nichts Bedienbares */
-#szene{--unter:calc(100lvh - 100svh);position:relative;height:calc(var(--kopf) + 100lvh);min-height:calc(var(--kopf) + 560px);padding:var(--kopf) 0 var(--unter);overflow:hidden;background:var(--front);color:#fff}
+#szene{--unter:calc(100lvh - 100svh + var(--tief));position:relative;height:calc(var(--kopf) + 100lvh + var(--tief));min-height:calc(var(--kopf) + 560px + var(--tief));padding:var(--kopf) 0 var(--unter);overflow:hidden;background:var(--front);color:#fff}
 #buehne,#buehne>svg{position:absolute;inset:0;width:100%;height:100%}
 /* eigene Ebenen: das teure Bild wird beim Bewegen und Aufhellen nicht neu gezeichnet */
 #buehne{transform:scale(1.07)}.offen #buehne{transform:none;transition:transform 3.6s cubic-bezier(.22,.6,.2,1) .5s}
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fertig #stueck{opacity:0;visibility:hidden;transition:opacity .7s ease-out,visibility 0s .7s}
 #wehen{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 /* steht direkt über der Lücke: die beginnt bei einem Drittel der Höhe */
-#frage,.text{position:absolute;z-index:2;inset:auto 0 calc((100% - var(--kopf))*.6667 + 22px);padding:0 24px;text-align:center}
+#frage,.text{position:absolute;z-index:2;inset:auto 0 calc((100% - var(--kopf) - var(--tief))*.6667 + var(--tief) + 22px);padding:0 24px;text-align:center}
 #frage{font:500 clamp(29px,8.2vw,50px)/1.24 var(--mincho);text-wrap:balance}
 #frage{opacity:0;transform:translateY(14px)}.offen #frage{opacity:1;transform:none;transition:opacity .9s 1.15s ease-out,transform 1.2s 1.15s var(--ruhe)}
 .setzt #frage{opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .5s ease-in}
@@ -196,7 +197,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 <section id="szene" aria-labelledby="titel">
   <div id="buehne">
   <svg id="bildflaeche" viewBox="0 0 390 788" preserveAspectRatio="none">
-   <defs><linearGradient id="blende" x2="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity=".28"/><stop offset=".29" stop-color="#fff"/></linearGradient><mask id="ruhe" maskUnits="userSpaceOnUse" x="-1500" y="-200" width="3400" height="988"><rect x="-1500" y="-200" width="3400" height="200" fill="#fff" opacity=".28"/><rect x="-1500" width="3400" height="788" fill="url(#blende)"/></mask>
+   <defs><linearGradient id="blende" x2="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity=".28"/><stop offset=".29" stop-color="#fff"/></linearGradient><mask id="ruhe" maskUnits="userSpaceOnUse" x="-1500" y="-200" width="3400" height="1400"><rect x="-1500" y="-200" width="3400" height="200" fill="#fff" opacity=".28"/><rect x="-1500" width="3400" height="788" fill="url(#blende)"/><rect x="-1500" y="788" width="3400" height="400" fill="#fff"/></mask>
     <radialGradient id="licht" gradientUnits="userSpaceOnUse" r="0"><stop offset=".55" stop-color="#120a28" stop-opacity="0"/><stop offset="1" stop-color="#120a28" stop-opacity=".5"/></radialGradient>
     <radialGradient id="ring" gradientUnits="userSpaceOnUse" r="0"><stop offset=".45" stop-color="#ffe9bd" stop-opacity="0"/><stop offset=".74" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/></radialGradient>
     <clipPath id="form"><path/></clipPath>
@@ -222,7 +223,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
     <g id="wellen"></g>
     <path id="wald" fill="var(--ufer)"/>
     <g id="baeume"></g><g class="nah"><g id="pagode" transform="translate(62 0)"></g></g>
-    <path d="M-1500 660H-400C-200 660-60 640 90 656S250 700 330 676S560 650 700 662S1200 660 1900 660V800H-1500Z" fill="var(--front)"/>
+    <path d="M-1500 660H-400C-200 660-60 640 90 656S250 700 330 676S560 650 700 662S1200 660 1900 660V800H-1500Z" fill="var(--front)"/><rect x="-1500" y="790" width="3400" height="400" fill="var(--front)"/>
     <g id="laterne" class="nah" transform="translate(330 674)">
      <path d="M-19 4L-15-8H15L19 4ZM-8-8L-6-44H6L8-8ZM-19-44L-14-54H14L19-44ZM-12-54V-78H12V-54Z" fill="#8d82a6"/><path d="M0-8V-44H6L8-8ZM0-54V-78H12V-54Z" fill="#675b82"/>
      <circle cy="-66" r="26" fill="url(#schein)"/><rect x="-6" y="-74" width="12" height="16" rx="1" fill="#ffe2a8"/>
@@ -235,7 +236,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
   </svg>
   <svg id="decke" preserveAspectRatio="none" aria-hidden="true">
    <g id="linien" mask="url(#ruhe)" aria-hidden="true"></g><path id="loch" aria-hidden="true"/><g id="deckel" aria-hidden="true"></g>
-   <rect id="dunkel" x="-1500" y="-200" width="3400" height="1000" fill="url(#licht)" aria-hidden="true"/><path id="glanz"/><path id="funke"/>
+   <rect id="dunkel" x="-1500" y="-200" width="3400" height="1400" fill="url(#licht)" aria-hidden="true"/><path id="glanz"/><path id="funke"/>
   </svg>
   <svg id="schatten" preserveAspectRatio="none" aria-hidden="true"></svg>
   <svg id="stueck" preserveAspectRatio="none">
@@ -405,14 +406,14 @@ const kante=(ax,ay,bx,by,nx,ny,s,m)=>{if(!s)return` L${bx} ${by}`;
 const LIEGT=.45,stelle=(x,y,w,h)=>{pos=[x,y,w,h];const k=P.k,t=(a,b)=>`translate(${(x*k+a).toFixed(2)}px,${(y*k+b).toFixed(2)}px) rotate(${w.toFixed(2)}deg) scale(${(1+.06*h).toFixed(4)})`;
  S.style.transform=t(0,0);SCH.style.transform=t(9*h,18*h);SCH.style.opacity=Math.min(1,h*2.2)};
 const baue=()=>{
- const kb=$('szene').clientWidth,kh=$('szene').clientHeight,rand=getComputedStyle($('szene')),kopf=parseFloat(rand.paddingTop),bh=kh-kopf,ro=kopf?-1:0,w=788*kb/bh,x0=195-w/2,n=Math.max(5,Math.round(w/(w<600?65:88))),z=9,pw=w/n,ph=788/z,m=Math.min(pw,ph);
+ const kb=$('szene').clientWidth,kh=$('szene').clientHeight,rand=getComputedStyle($('szene')),kopf=parseFloat(rand.paddingTop),tief=parseFloat(rand.getPropertyValue('--tief'))||0,bh=kh-kopf-tief,ro=kopf?-1:0,w=788*kb/bh,x0=195-w/2,n=Math.max(5,Math.round(w/(w<600?65:88))),z=9,pw=w/n,ph=788/z,ru=z+Math.ceil(tief*788/bh/ph),m=Math.min(pw,ph);
  for(const e of [F,$('decke'),S,SCH])e.setAttribute('viewBox',`${x0} ${-788*kopf/bh} ${w} ${788*kh/bh}`);
  const form=(c,r)=>{const x=x0+c*pw,y=r*ph,X=x+pw,Y=y+ph;
-  return`M${x} ${y}`+kante(x,y,X,y,0,1,r>ro?nase(c,r):0,m)+kante(X,y,X,Y,1,0,c<n-1?nase(c+1,r+9):0,m)+kante(X,Y,x,Y,0,1,r<z-1?nase(c,r+1):0,m)+kante(x,Y,x,y,1,0,c?nase(c,r+9):0,m)+'Z'};
+  return`M${x} ${y}`+kante(x,y,X,y,0,1,r>ro?nase(c,r):0,m)+kante(X,y,X,Y,1,0,c<n-1?nase(c+1,r+9):0,m)+kante(X,Y,x,Y,0,1,r<ru-1?nase(c,r+1):0,m)+kante(x,Y,x,y,1,0,c?nase(c,r+9):0,m)+'Z'};
  const c0=Math.floor(n/2)-1,cx=x0+(c0+.5)*pw,cy=3.5*ph,f=form(c0,3),rest=[];
- for(let r=ro;r<z;r++)for(let c=0;c<n;c++)if(c!==c0||r!==3)rest.push([form(c,r),Math.hypot(x0+(c+.5)*pw-cx,(r+.5)*ph-cy)]);
+ for(let r=ro;r<ru;r++)for(let c=0;c<n;c++)if(c!==c0||r!==3)rest.push([form(c,r),Math.hypot(x0+(c+.5)*pw-cx,(r+.5)*ph-cy)]);
  const fern=Math.max(...rest.map(e=>e[1])),alle=rest.map(e=>e[0]).join('');
- P={cx,cy,sx:195-cx,sy:672*(1-parseFloat(rand.paddingBottom)/bh)-cy,m,kopf,k:bh/788,kb,kh};S.style.transformOrigin=SCH.style.transformOrigin=`${(cx-x0)*P.k}px ${kopf+cy*P.k}px`;
+ P={cx,cy,sx:195-cx,sy:672*(1-(parseFloat(rand.paddingBottom)-tief)/bh)-cy,m,kopf,k:bh/788,kb,kh};S.style.transformOrigin=SCH.style.transformOrigin=`${(cx-x0)*P.k}px ${kopf+cy*P.k}px`;
  $('flieger').setAttribute('transform',`translate(${cx} ${cy}) rotate(-8) scale(${(.0088*pw).toFixed(3)}) translate(12 0)`);
  $('zl').setAttribute('transform',`translate(${x0} 0)`);$('zr').setAttribute('transform',`translate(${x0+w} 48)`);
  $('linien').innerHTML=[1,0].map(i=>`<path class="${i?'tief':'hoch'}" d="${alle}"/>`).join('');$('glanz').setAttribute('d',(alle+f).replace(/ L/g,'M').replace(/Z/g,''));$('loch').setAttribute('d',f);$('funke').setAttribute('d',f);for(const e of [$('licht'),$('ring')]){e.setAttribute('cx',cx);e.setAttribute('cy',cy)}
@@ -456,7 +457,10 @@ leer();
 
 /* Öffnen */
 history.scrollRestoration='manual';
-const oben=()=>{if(B.classList.contains('zu')&&Math.abs(scrollY-P.kopf)>.5)scrollTo(0,P.kopf)};oben();addEventListener('pageshow',oben);addEventListener('scroll',oben,{passive:true});
+const oben=()=>{if(B.classList.contains('zu')&&Math.abs(scrollY-P.kopf)>.5)scrollTo(0,P.kopf)};oben();addEventListener('scroll',oben,{passive:true});
+/* Safari setzt die Lage beim Laden zurück und zeichnet erst nach einem echten Scrollen hinter die Leisten: 1px hin, der scroll-Lauscher stellt zurück */
+const rucke=()=>{if(P.kopf&&B.classList.contains('zu')){scrollTo(0,P.kopf-1);requestAnimationFrame(()=>requestAnimationFrame(oben))}};
+for(const t of ['load','pageshow'])addEventListener(t,()=>{oben();for(const ms of [0,120,450,1000])setTimeout(rucke,ms)});
 for(const t of ['touchmove','wheel'])addEventListener(t,e=>{if(B.classList.contains('zu')&&e.cancelable)e.preventDefault()},{passive:false});
 const U=$('umschlag'),leiste=document.querySelector('meta[name=theme-color]');
 /* Safari-Leisten: weiß beim Umschlag, dunkel beim Puzzle, Himmelsfarbe im fertigen Bild; immer weich überblendet */

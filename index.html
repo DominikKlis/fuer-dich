@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .l{left:0;width:calc(100% - clamp(40px,11vw,180px));background:radial-gradient(120% 80% at 30% 12%,#fff 0,#fff0 60%),linear-gradient(100deg,#fff0 55%,#d9d2e866),var(--korn),var(--paper);box-shadow:1px 0 #fff,6px 0 #f0a9b5,7px 0 #d7a953,9px 0 #fff8ea,22px 0 38px #0a041c99}
 .l::after{content:"";position:absolute;inset:52% 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23e6e1f0' stroke-width='1.1'%3E%3Ccircle cx='0' cy='0' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='0' r='23'/%3E%3Ccircle cx='0' cy='0' r='17'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='48' cy='0' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='0' r='23'/%3E%3Ccircle cx='48' cy='0' r='17'/%3E%3Ccircle cx='48' cy='0' r='11'/%3E%3Ccircle cx='48' cy='0' r='5'/%3E%3Ccircle cx='24' cy='12' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='24' cy='12' r='23'/%3E%3Ccircle cx='24' cy='12' r='17'/%3E%3Ccircle cx='24' cy='12' r='11'/%3E%3Ccircle cx='24' cy='12' r='5'/%3E%3Ccircle cx='0' cy='24' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='24' r='23'/%3E%3Ccircle cx='0' cy='24' r='17'/%3E%3Ccircle cx='0' cy='24' r='11'/%3E%3Ccircle cx='0' cy='24' r='5'/%3E%3Ccircle cx='48' cy='24' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='24' r='23'/%3E%3Ccircle cx='48' cy='24' r='17'/%3E%3Ccircle cx='48' cy='24' r='11'/%3E%3Ccircle cx='48' cy='24' r='5'/%3E%3Ccircle cx='24' cy='36' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='24' cy='36' r='23'/%3E%3Ccircle cx='24' cy='36' r='17'/%3E%3Ccircle cx='24' cy='36' r='11'/%3E%3Ccircle cx='24' cy='36' r='5'/%3E%3Ccircle cx='0' cy='48' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='48' r='23'/%3E%3Ccircle cx='0' cy='48' r='17'/%3E%3Ccircle cx='0' cy='48' r='11'/%3E%3Ccircle cx='0' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='48' r='23'/%3E%3Ccircle cx='48' cy='48' r='17'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 36px;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
 #gruss{position:absolute;inset:0;transition:opacity .3s}
-#gruss b{position:absolute;inset:auto 0 calc(50% + min(36vw,190px,24svh));font:500 clamp(48px,min(14.5vw,16svh),92px)/1.1 var(--mincho)}
+#gruss b{position:absolute;inset:auto 0 calc(50% + min(36vw,190px,24svh));font:500 clamp(31px,min(10.2vw,10.5svh),80px)/1.16 var(--mincho)}
 #gruss span{position:absolute;inset:calc(50% + min(45vw,232px,31svh)) 0 auto;color:var(--soft);font-weight:500}
 .schleife{overflow:visible}
 #schleife{position:absolute;left:50%;top:50%;width:min(90vw,480px,60svh);translate:-50% -50%}
@@ -56,13 +56,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 [data-s=fruehling]{--zf:inline}[data-s=sommer]{--zs:inline}[data-s=herbst]{--zh:inline}[data-s=winter]{--zw:inline}
 #deckel path{fill:var(--nacht);stroke:#4a3d6b;stroke-width:1;transition:opacity .5s}
 #deckel .weg{opacity:0}
-#linien{fill:none;stroke-width:1.1;transition:opacity 1.4s}
+#linien{fill:none;stroke-width:1.1;transition:opacity 1.8s .3s}
 #linien .tief{stroke:#150c2b;opacity:.42;transform:translate(.9px,1.1px)}#linien .hoch{stroke:#fff;opacity:.42}
 .fertig #linien{opacity:.22}
 #loch{fill:#1c1334;stroke:#fff;stroke-opacity:.5;stroke-width:1.2}
 #teil{cursor:grab;touch-action:none;outline:0}#teil:active{cursor:grabbing}
 /* zweimal kurz anheben: das Teil will zur Lücke */
-.bereit .heben{animation:heben 1.1s .5s 2 ease-in-out}#teil:active .heben{animation:none}
+.bereit .heben{animation:heben 1.1s .5s 2 ease-in-out}:is(.setzt,.fertig) .heben,#teil:active .heben{animation:none}
 @keyframes heben{50%{transform:translate(-7px,-20px)}}
 #teil .rand{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
 #teil .schatten{fill:#0f0720;stroke:#0f0720;opacity:.17;stroke-linejoin:round}
@@ -71,13 +71,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #wehen{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 #frage,.text{position:absolute;z-index:2;inset:max(44px,7svh) 0 auto;padding:0 24px;text-align:center}
 #frage{font:500 clamp(29px,8.2vw,50px)/1.24 var(--mincho);text-wrap:balance}
+#frage{transition:opacity .6s}.setzt #frage{opacity:0}
 #frage span{display:block;margin-top:10px;color:var(--gold);font-size:clamp(26px,7.4vw,44px);line-height:1.3;opacity:0;transition:opacity .4s}
 .bereit #frage span{opacity:1}
 h1{font-size:clamp(38px,min(13.4vw,10svh),92px);line-height:1.08}
 #titel{outline:0}
 body:not(.fertig) :is(.text,.wahl){visibility:hidden}
-.fertig :is(.text,.wahl){animation:da 1.1s both var(--ruhe)}
+.fertig .text{animation:auf 1.5s .75s both var(--ruhe)}.fertig .wahl{animation:da 1.2s 1.9s both ease-out}
 @keyframes da{from{opacity:0}}
+@keyframes auf{from{opacity:0;transform:translateY(18px)}}
+#dunkel,#funke{pointer-events:none}
+#funke{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round;opacity:0}
+.fertig #funke{animation:funke 1.5s ease-out}
+@keyframes funke{from{opacity:1}}
 .wahl{position:absolute;z-index:3;inset:auto 0 0;padding:44px 16px max(18px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--front) 48px)}
 #jz,#zeiten{max-width:460px;margin-inline:auto}
 #jz{min-height:1.5em;display:grid;place-content:center;font-size:16px;line-height:1.5;text-wrap:balance}
@@ -159,9 +165,9 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 </style></head>
 <body class="zu" data-s="fruehling">
 
-<button id="umschlag" aria-label="Für dich. Schleife lösen und öffnen">
+<button id="umschlag" aria-label="Über dich freu ich mich. Schleife lösen und öffnen">
   <span class="blatt r"></span><span class="blatt l"></span>
-  <span id="gruss"><b id="anrede">Für dich</b><span>Zum Öffnen antippen</span></span>
+  <span id="gruss"><b id="anrede">Über dich<br>freu ich mich</b><span>Zum Öffnen antippen</span></span>
   <svg id="schleife" class="schleife" viewBox="-200 -150 400 300" aria-hidden="true"></svg>
 </button>
 
@@ -169,6 +175,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 <section id="szene" aria-labelledby="titel">
   <svg id="bildflaeche" viewBox="0 0 390 788" preserveAspectRatio="none">
    <defs><linearGradient id="blende" x2="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity=".28"/><stop offset=".29" stop-color="#fff"/></linearGradient><mask id="ruhe" maskUnits="userSpaceOnUse" x="-1500" y="0" width="3400" height="788"><rect x="-1500" width="3400" height="788" fill="url(#blende)"/></mask>
+    <radialGradient id="licht" gradientUnits="userSpaceOnUse" r="0"><stop offset=".55" stop-color="#120a28" stop-opacity="0"/><stop offset="1" stop-color="#120a28" stop-opacity=".5"/></radialGradient>
     <clipPath id="form"><path/></clipPath>
     <linearGradient id="himmel" x2="0" y2="1"><stop stop-color="var(--h1)"/><stop offset=".37" stop-color="var(--h2)"/><stop offset=".55" stop-color="var(--h3)"/><stop offset=".72" stop-color="var(--h4)"/></linearGradient>
     <linearGradient id="wasser" x2="0" y2="1"><stop stop-color="var(--h4)"/><stop offset=".3" stop-color="var(--h3)"/><stop offset=".75" stop-color="var(--h2)"/></linearGradient>
@@ -203,6 +210,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
     <g id="flieger"><path d="M-300 1L-44-.6V2.6Z" fill="url(#spur)"/><path d="M9-4L-6-15H-11L-3-4Z" fill="#b9aecb"/><path d="M-34 1C-30-3-20-5 0-5H19C29-5 35-2 38 1.6C35 5 28 6.4 18 6.4H-14C-24 6.4-32 4-34 1Z" fill="#fff"/><path d="M-34 1C-25 3 10 4 38 1.6C35 5 28 6.4 18 6.4H-14C-24 6.4-32 4-34 1Z" fill="#d9d0e4"/><path d="M-33 1L-42-16H-35L-20-4.7Z" fill="#c5352c"/><path d="M-27 1L-40 6H-35L-18 2.4Z" fill="#c5352c"/><path d="M13 3L-10 23H-16L-5 3Z" fill="#c5352c"/><path d="M-19-1.2H24" stroke="#4b3f6b" stroke-width="1.7" stroke-dasharray="1.7 2.6"/><path d="M29-2.6H33L35-.6H30Z" fill="#4b3f6b"/></g>
    </g>
    <g id="linien" mask="url(#ruhe)" aria-hidden="true"></g><path id="loch" aria-hidden="true"/><g id="deckel" aria-hidden="true"></g>
+   <rect id="dunkel" x="-1500" y="-5" width="3400" height="800" fill="url(#licht)" aria-hidden="true"/><path id="funke" aria-hidden="true"/>
    <g id="teil" role="button" tabindex="0" aria-label="Letztes Puzzleteil einsetzen"></g>
   </svg>
   <canvas id="wehen" aria-hidden="true"></canvas>
@@ -229,7 +237,7 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 
 <script>{
 /* ---- HIER ANPASSEN ---- */
-const NAME = '';          // z. B. 'Anna' ergibt "Für Anna"; leer ergibt "Für dich"
+const NAME = '';          // z. B. 'Anna' ergibt "Für Anna"; leer ergibt "Über dich freu ich mich"
 const GESCHENK = 'flug';  // 'flug' oder 'ryokan'
 /* ----------------------- */
 const G={
@@ -350,6 +358,13 @@ $('schicken').onclick=async()=>{const text='Meine Wünsche für Japan: '+L.map(l
  if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);$('schicken').textContent='Kopiert, jetzt einfügen und schicken'}catch{location.href='https://wa.me/?text='+encodeURIComponent(text)}};
 
+/* Das letzte Teil bringt das Licht: vom Teil aus wird das ganze Bild hell */
+let strahl=0,spaeter=0;const hell=r=>$('licht').setAttribute('r',r);
+const dunkel=()=>{cancelAnimationFrame(strahl);clearTimeout(spaeter);hell(0);B.classList.remove('setzt')};
+const leuchte=()=>{navigator.vibrate?.(15);if(ruhig.matches)return hell(4000);
+ const t0=performance.now(),weit=F.viewBox.baseVal.width+1300,s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/2000));hell(40+weit*q*q*(3-2*q));q<1?strahl=requestAnimationFrame(s):hell(4000)};strahl=requestAnimationFrame(s);
+ spaeter=setTimeout(wehen,900)};
+
 /* Puzzle: jede Zelle teilt sich die Kanten mit ihren Nachbarn */
 const F=$('bildflaeche'),T=$('teil');
 let P,pos,breite,lauf=0,uhren=[];
@@ -368,21 +383,21 @@ const baue=()=>{
  P={cx,cy,sx:195-cx,sy:672-cy,m};
  $('flieger').setAttribute('transform',`translate(${cx} ${cy}) rotate(-8) translate(12 0) scale(.85)`);
  $('zl').setAttribute('transform',`translate(${x0} 0)`);$('zr').setAttribute('transform',`translate(${x0+w} 26)`);
- $('linien').innerHTML=[1,0].map(i=>`<path class="${i?'tief':'hoch'}" d="${rest.join('')}"/>`).join('');$('loch').setAttribute('d',f);
+ $('linien').innerHTML=[1,0].map(i=>`<path class="${i?'tief':'hoch'}" d="${rest.join('')}"/>`).join('');$('loch').setAttribute('d',f);$('funke').setAttribute('d',f);$('licht').setAttribute('cx',cx);$('licht').setAttribute('cy',cy);
  $('form').firstElementChild.setAttribute('d',f);
  $('deckel').innerHTML=rest.map(d=>`<path d="${d}"/>`).join('');
  T.innerHTML=`<g class="heben">${[[3,5,0],[5,9,5],[7,14,11]].map(([x,y,s])=>`<path class="schatten" d="${f}" stroke-width="${s}" transform="translate(${x} ${y})"/>`).join('')}<g clip-path="url(#form)"><use href="#bild"/></g><path class="rand" d="${f}"/></g>`;
  stelle(P.sx,P.sy,-10)};
-const leer=()=>{uhren.forEach(clearTimeout);uhren=[];lauf++;B.classList.remove('bereit','fertig');T.style.visibility='hidden';$('danach').inert=true;baue()};
+const leer=()=>{uhren.forEach(clearTimeout);uhren=[];lauf++;B.classList.remove('bereit','fertig');T.style.visibility='hidden';$('danach').inert=true;dunkel();baue()};
 const bereit=()=>{B.classList.add('bereit');T.style.visibility='';T.focus({preventScroll:true})};
 const lege=warte=>{const d=[...$('deckel').children].map(e=>[Math.random(),e]).sort((a,b)=>a[0]-b[0]);
  if(ruhig.matches){d.forEach(e=>e[1].classList.add('weg'));return bereit()}
  d.forEach((e,i)=>uhren.push(setTimeout(()=>e[1].classList.add('weg'),warte+i*2400/d.length)));
  uhren.push(setTimeout(bereit,warte+2700))};
-const gleite=(x,y,w,ende)=>{const [a,b,c]=pos,t0=performance.now(),id=++lauf,d=ruhig.matches?1:420;
- const s=t=>{if(id!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/d)),e=1-(1-q)**3;stelle(a+(x-a)*e,b+(y-b)*e,c+(w-c)*e);q<1?requestAnimationFrame(s):ende?.()};requestAnimationFrame(s)};
+const gleite=(x,y,w,ende,dauer=420)=>{const [a,b,c]=pos,t0=performance.now(),id=++lauf,d=ruhig.matches?1:dauer;
+ const s=t=>{if(id!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/d)),e=dauer>420?q*q*(3-2*q):1-(1-q)**3;stelle(a+(x-a)*e,b+(y-b)*e,c+(w-c)*e);q<1?requestAnimationFrame(s):ende?.()};requestAnimationFrame(s)};
 let drin=false;
-const setze=()=>{if(drin)return;drin=true;gleite(0,0,0,()=>{B.classList.add('fertig');wehen();B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})})};
+const setze=()=>{if(drin)return;drin=true;B.classList.add('setzt');gleite(0,0,0,()=>{B.classList.add('fertig');leuchte();B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})},500+900*Math.min(1,Math.hypot(pos[0],pos[1])/380))};
 let zug=null;
 T.onpointerdown=e=>{if(drin)return;e.preventDefault();lauf++;zug={x:e.clientX,y:e.clientY,p:pos,weit:0};T.setPointerCapture(e.pointerId)};
 T.onpointermove=e=>{if(!zug)return;const k=788/F.getBoundingClientRect().height,dx=(e.clientX-zug.x)*k,dy=(e.clientY-zug.y)*k;

@@ -18,8 +18,9 @@ body{--h1:#2c2656;--h2:#6a5894;--h3:#d495ad;--h4:#fbd8c0;--sun:#fff0d9;--f1:#4c5
 [data-s=winter]{--h1:#17233f;--h2:#435b88;--h3:#9fb3d3;--h4:#f3e4e2;--sun:#fffaf2;--f1:#4a6494;--f2:#a5b7d3;--snow:#fff;--front:#1f2c4c;--t1:#8ea4c8;--t2:#ccd8ea;--t3:#fff;--twig:#3a4260;--dach:#e8eef8;--first:#fff;--sterne:.8}
 body{--fern:color-mix(in srgb,var(--h4) 62%,var(--f1));--ufer:color-mix(in srgb,var(--f2) 45%,var(--front))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--nacht);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body.zu{height:100svh;overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* solange das Puzzle offen ist, gibt es darunter nichts zu scrollen (iOS hält sich nicht an overflow:hidden) */
+body.zu{height:100svh;overflow:hidden}.zu #danach{display:none}.zu :is(#szene,#umschlag){touch-action:none}html:has(.zu){overflow:hidden;overscroll-behavior:none}
 h1,h2,p,dl,dd,ul{margin:0}p{text-wrap:pretty}
 h1,h2{font-family:var(--mincho);font-weight:500;text-wrap:balance}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -27,63 +28,79 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* Umschlag */
-#umschlag{position:fixed;inset:0;z-index:9;width:100%;overflow:hidden}
-.blatt{position:absolute;inset-block:0;transition:transform 1.15s cubic-bezier(.7,0,.15,1) .65s}
+/* Safari färbt die Leiste nach dieser Fläche und dem body, nicht nach theme-color */
+#umschlag{position:fixed;inset:0;z-index:9;width:100%;overflow:hidden;background-color:var(--paper)}#umschlag.auf{background-color:transparent}
+.blatt{position:absolute;inset-block:0;transition:transform .8s cubic-bezier(.3,0,.1,1)}
+.auf .blatt{transition:transform 1.25s cubic-bezier(.65,0,.12,1) .42s}.auf .r{transition-delay:.5s}
 .r{inset-inline:0;background:linear-gradient(90deg,#1a123000 70%,#1a123066),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23a98a55' stroke-width='0.9'%3E%3Ccircle cx='0' cy='0' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='0' r='23'/%3E%3Ccircle cx='0' cy='0' r='17'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='48' cy='0' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='0' r='23'/%3E%3Ccircle cx='48' cy='0' r='17'/%3E%3Ccircle cx='48' cy='0' r='11'/%3E%3Ccircle cx='48' cy='0' r='5'/%3E%3Ccircle cx='24' cy='12' r='24' fill='%2333284f'/%3E%3Ccircle cx='24' cy='12' r='23'/%3E%3Ccircle cx='24' cy='12' r='17'/%3E%3Ccircle cx='24' cy='12' r='11'/%3E%3Ccircle cx='24' cy='12' r='5'/%3E%3Ccircle cx='0' cy='24' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='24' r='23'/%3E%3Ccircle cx='0' cy='24' r='17'/%3E%3Ccircle cx='0' cy='24' r='11'/%3E%3Ccircle cx='0' cy='24' r='5'/%3E%3Ccircle cx='48' cy='24' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='24' r='23'/%3E%3Ccircle cx='48' cy='24' r='17'/%3E%3Ccircle cx='48' cy='24' r='11'/%3E%3Ccircle cx='48' cy='24' r='5'/%3E%3Ccircle cx='24' cy='36' r='24' fill='%2333284f'/%3E%3Ccircle cx='24' cy='36' r='23'/%3E%3Ccircle cx='24' cy='36' r='17'/%3E%3Ccircle cx='24' cy='36' r='11'/%3E%3Ccircle cx='24' cy='36' r='5'/%3E%3Ccircle cx='0' cy='48' r='24' fill='%2333284f'/%3E%3Ccircle cx='0' cy='48' r='23'/%3E%3Ccircle cx='0' cy='48' r='17'/%3E%3Ccircle cx='0' cy='48' r='11'/%3E%3Ccircle cx='0' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='24' fill='%2333284f'/%3E%3Ccircle cx='48' cy='48' r='23'/%3E%3Ccircle cx='48' cy='48' r='17'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 24px}
 .l{left:0;width:calc(100% - clamp(40px,11vw,180px));background:radial-gradient(120% 80% at 30% 12%,#fff 0,#fff0 60%),linear-gradient(100deg,#fff0 55%,#d9d2e866),var(--korn),var(--paper);box-shadow:1px 0 #fff,6px 0 #f0a9b5,7px 0 #d7a953,9px 0 #fff8ea,22px 0 38px #0a041c99}
 .l::after{content:"";position:absolute;inset:52% 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23e6e1f0' stroke-width='1.1'%3E%3Ccircle cx='0' cy='0' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='0' r='23'/%3E%3Ccircle cx='0' cy='0' r='17'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='48' cy='0' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='0' r='23'/%3E%3Ccircle cx='48' cy='0' r='17'/%3E%3Ccircle cx='48' cy='0' r='11'/%3E%3Ccircle cx='48' cy='0' r='5'/%3E%3Ccircle cx='24' cy='12' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='24' cy='12' r='23'/%3E%3Ccircle cx='24' cy='12' r='17'/%3E%3Ccircle cx='24' cy='12' r='11'/%3E%3Ccircle cx='24' cy='12' r='5'/%3E%3Ccircle cx='0' cy='24' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='24' r='23'/%3E%3Ccircle cx='0' cy='24' r='17'/%3E%3Ccircle cx='0' cy='24' r='11'/%3E%3Ccircle cx='0' cy='24' r='5'/%3E%3Ccircle cx='48' cy='24' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='24' r='23'/%3E%3Ccircle cx='48' cy='24' r='17'/%3E%3Ccircle cx='48' cy='24' r='11'/%3E%3Ccircle cx='48' cy='24' r='5'/%3E%3Ccircle cx='24' cy='36' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='24' cy='36' r='23'/%3E%3Ccircle cx='24' cy='36' r='17'/%3E%3Ccircle cx='24' cy='36' r='11'/%3E%3Ccircle cx='24' cy='36' r='5'/%3E%3Ccircle cx='0' cy='48' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='0' cy='48' r='23'/%3E%3Ccircle cx='0' cy='48' r='17'/%3E%3Ccircle cx='0' cy='48' r='11'/%3E%3Ccircle cx='0' cy='48' r='5'/%3E%3Ccircle cx='48' cy='48' r='24' fill='%23faf9fd'/%3E%3Ccircle cx='48' cy='48' r='23'/%3E%3Ccircle cx='48' cy='48' r='17'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 36px;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
-#gruss{position:absolute;inset:0;transition:opacity .3s}
-#gruss b{position:absolute;inset:auto 0 calc(50% + min(36vw,190px,24svh));font:500 clamp(31px,min(10.2vw,10.5svh),80px)/1.16 var(--mincho)}
+#gruss{position:absolute;inset:0;transition:opacity .5s .7s}.auf #gruss{transition:opacity .3s}
+#gruss b{position:absolute;inset:auto 0 calc(50% + min(31vw,166px,20.5svh));font:500 clamp(31px,min(10.2vw,10.5svh),80px)/1.16 var(--mincho)}
 #gruss span{position:absolute;inset:calc(50% + min(45vw,232px,31svh)) 0 auto;color:var(--soft);font-weight:500}
 .schleife{overflow:visible}
 #schleife{position:absolute;left:50%;top:50%;width:min(90vw,480px,60svh);translate:-50% -50%}
 .schleife path{fill:none;stroke-linejoin:round}
 .schleife .schatten{stroke:#22163c}
-#schleife .zieh path{stroke-dasharray:1 2;transition:stroke-dashoffset .7s cubic-bezier(.5,0,.8,.5)}
-#schleife .band{transition:transform .55s cubic-bezier(.6,0,1,.6) .5s}
-#schleife .knoten{transition:opacity .12s .55s}
+#schleife .zieh path{stroke-dasharray:1 2;transition:stroke-dashoffset .8s cubic-bezier(.3,0,.2,1) .6s}.auf #schleife .zieh path{transition:stroke-dashoffset .62s cubic-bezier(.45,0,.75,.6)}
+#schleife .band{transition:transform .7s cubic-bezier(.1,.6,.3,1) .4s}.auf #schleife .band{transition:transform .6s cubic-bezier(.6,0,1,.6) .4s}
+#schleife .knoten{transition:opacity .2s 1s}.auf #schleife .knoten{transition:opacity .14s .46s}
 .auf .zieh path{stroke-dashoffset:1.02!important}.auf .knoten,.auf #gruss{opacity:0}
 .auf .bl{transform:translateX(-1500px)}.auf .br{transform:translateX(1500px)}
 .auf .l{transform:translateX(-112%)}.auf .r{transform:translateX(102%)}
 
 /* Bild und Puzzle */
 #szene{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--front);color:#fff}
-#szene>svg{position:absolute;inset:0;width:100%;height:100%}
+#buehne,#buehne>svg{position:absolute;inset:0;width:100%;height:100%}
+/* eigene Ebenen: das teure Bild wird beim Bewegen und Aufhellen nicht neu gezeichnet */
+#buehne{transform:scale(1.07)}.offen #buehne{transform:none;transition:transform 3.6s cubic-bezier(.22,.6,.2,1) .5s}
+#decke,#stueck,#schatten{pointer-events:none;will-change:transform}
+#stueck,#schatten{overflow:visible;visibility:hidden}.bereit :is(#stueck,#schatten){visibility:visible}
 #szene::after{content:"";position:absolute;inset:0;background:var(--korn);opacity:.55;pointer-events:none}
 #bild *{transition:fill .7s,stop-color .7s,stroke .7s}
 /* über Variablen, damit es auch in den <use>-Kopien gilt */
 .fruehling{display:var(--zf,none)}.sommer{display:var(--zs,none)}.herbst{display:var(--zh,none)}.winter{display:var(--zw,none)}.nah{display:var(--nah,inline)}
 [data-s=fruehling]{--zf:inline}[data-s=sommer]{--zs:inline}[data-s=herbst]{--zh:inline}[data-s=winter]{--zw:inline}
-#deckel path{fill:var(--nacht);stroke:#4a3d6b;stroke-width:1;transition:opacity .5s}
-#deckel .weg{opacity:0}
+#deckel path{fill:var(--nacht);stroke:#4a3d6b;stroke-width:1;transform-box:fill-box;transform-origin:50% 50%}
+/* --d: 0 am Rand, 1 neben der Lücke */
+#deckel.weg path{opacity:0;transform:translateY(-14px) scale(.9);transition:opacity .8s cubic-bezier(.4,0,.4,1),transform .9s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--d)*2s)}
+#glanz{fill:none;stroke:url(#ring);stroke-width:1.5}
 #linien{fill:none;stroke-width:1.1;transition:opacity 1.8s .3s}
 #linien .tief{stroke:#150c2b;opacity:.42;transform:translate(.9px,1.1px)}#linien .hoch{stroke:#fff;opacity:.42}
 .fertig #linien{opacity:.22}
-#loch{fill:#1c1334;stroke:#fff;stroke-opacity:.5;stroke-width:1.2}
-#teil{cursor:grab;touch-action:none;outline:0}#teil:active{cursor:grabbing}
-/* zweimal kurz anheben: das Teil will zur Lücke */
-.bereit .heben{animation:heben 1.1s .5s 2 ease-in-out}:is(.setzt,.fertig) .heben,#teil:active .heben{animation:none}
-@keyframes heben{50%{transform:translate(-7px,-20px)}}
-#teil .rand{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
-#teil .schatten{fill:#0f0720;stroke:#0f0720;opacity:.17;stroke-linejoin:round}
+#loch{fill:#1c1334;stroke:#fff;stroke-opacity:.5;stroke-width:1.2;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
+.passt #loch{stroke:var(--gold);stroke-opacity:1;stroke-width:2.6}
+#teil{cursor:grab;touch-action:none;outline:0;pointer-events:auto}#teil:active{cursor:grabbing}.setzt #teil{pointer-events:none}
+/* schwebt herein und hebt sich zweimal kurz an: das Teil will zur Lücke */
+.bereit #stueck{animation:kommt .95s backwards var(--ruhe),heben 1.5s 1.3s 2 cubic-bezier(.45,0,.55,1)}
+.bereit #schatten{animation:da .95s backwards ease-out}
+.gefasst #stueck{animation:none}
+@keyframes kommt{from{opacity:0;translate:0 46px}}
+@keyframes heben{50%{translate:-6px -16px}}
+#teil .rand{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+#schatten path{fill:#0f0720;stroke:#0f0720;opacity:.17;stroke-linejoin:round}
 #teil:focus-visible .rand{stroke:var(--gold);stroke-width:4}
-.fertig :is(#teil,#loch,#frage){display:none}
+.fertig :is(#loch,#schatten){display:none}.fertig #frage{visibility:hidden}
+/* das gelegte Teil geht ohne Sprung im Bild auf */
+.fertig #stueck{opacity:0;visibility:hidden;transition:opacity .7s ease-out,visibility 0s .7s}
 #wehen{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-#frage,.text{position:absolute;z-index:2;inset:max(44px,7svh) 0 auto;padding:0 24px;text-align:center}
+/* steht direkt über der Lücke: die beginnt bei einem Drittel der Höhe */
+#frage,.text{position:absolute;z-index:2;inset:auto 0 calc(66.67% + 22px);padding:0 24px;text-align:center}
 #frage{font:500 clamp(29px,8.2vw,50px)/1.24 var(--mincho);text-wrap:balance}
-#frage{transition:opacity .6s}.setzt #frage{opacity:0}
-#frage span{display:block;margin-top:10px;color:var(--gold);font-size:clamp(26px,7.4vw,44px);line-height:1.3;opacity:0;transition:opacity .4s}
-.bereit #frage span{opacity:1}
+#frage{opacity:0;transform:translateY(14px)}.offen #frage{opacity:1;transform:none;transition:opacity .9s 1.15s ease-out,transform 1.2s 1.15s var(--ruhe)}
+.setzt #frage{opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .5s ease-in}
+#frage span{display:block;margin-top:10px;color:var(--gold);font-size:clamp(26px,7.4vw,44px);line-height:1.3;opacity:0}
+.bereit #frage span{opacity:1;transition:opacity .9s ease-out}
 h1{font-size:clamp(38px,min(13.4vw,10svh),92px);line-height:1.08}
 #titel{outline:0}
 body:not(.fertig) :is(.text,.wahl){visibility:hidden}
-.fertig .text{animation:auf 1.5s .75s both var(--ruhe)}.fertig .wahl{animation:da 1.2s 1.9s both ease-out}
+#titel span{display:block}.fertig #titel span{animation:auf 1.7s 1.05s both var(--ruhe)}.fertig #titel span+span{animation-delay:1.22s}.fertig .wahl{animation:auf 1.4s 2s both var(--ruhe)}
 @keyframes da{from{opacity:0}}
-@keyframes auf{from{opacity:0;transform:translateY(18px)}}
+@keyframes auf{from{opacity:0;transform:translateY(22px)}}
 #dunkel,#funke{pointer-events:none}
-#funke{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round;opacity:0}
-.fertig #funke{animation:funke 1.5s ease-out}
-@keyframes funke{from{opacity:1}}
+#funke{fill:none;stroke:var(--gold);stroke-width:3.4;stroke-linejoin:round;opacity:0}
+.fertig #funke{animation:funke 1.6s ease-out}
+@keyframes funke{7%{opacity:1}}
 .wahl{position:absolute;z-index:3;inset:auto 0 0;padding:44px 16px max(18px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,var(--front) 48px)}
 #jz,#zeiten{max-width:460px;margin-inline:auto}
 #jz{min-height:1.5em;display:grid;place-content:center;font-size:16px;line-height:1.5;text-wrap:balance}
@@ -173,9 +190,11 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 
 <main id="inhalt" inert>
 <section id="szene" aria-labelledby="titel">
+  <div id="buehne">
   <svg id="bildflaeche" viewBox="0 0 390 788" preserveAspectRatio="none">
    <defs><linearGradient id="blende" x2="0" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity=".28"/><stop offset=".29" stop-color="#fff"/></linearGradient><mask id="ruhe" maskUnits="userSpaceOnUse" x="-1500" y="0" width="3400" height="788"><rect x="-1500" width="3400" height="788" fill="url(#blende)"/></mask>
     <radialGradient id="licht" gradientUnits="userSpaceOnUse" r="0"><stop offset=".55" stop-color="#120a28" stop-opacity="0"/><stop offset="1" stop-color="#120a28" stop-opacity=".5"/></radialGradient>
+    <radialGradient id="ring" gradientUnits="userSpaceOnUse" r="0"><stop offset=".45" stop-color="#ffe9bd" stop-opacity="0"/><stop offset=".74" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/></radialGradient>
     <clipPath id="form"><path/></clipPath>
     <linearGradient id="himmel" x2="0" y2="1"><stop stop-color="var(--h1)"/><stop offset=".37" stop-color="var(--h2)"/><stop offset=".55" stop-color="var(--h3)"/><stop offset=".72" stop-color="var(--h4)"/></linearGradient>
     <linearGradient id="wasser" x2="0" y2="1"><stop stop-color="var(--h4)"/><stop offset=".3" stop-color="var(--h3)"/><stop offset=".75" stop-color="var(--h2)"/></linearGradient>
@@ -209,13 +228,19 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
     <g class="nah"><g id="zl"></g><g id="zr"></g></g>
     <g id="flieger"><path d="M-300 1L-44-.6V2.6Z" fill="url(#spur)"/><path d="M9-4L-6-15H-11L-3-4Z" fill="#b9aecb"/><path d="M-34 1C-30-3-20-5 0-5H19C29-5 35-2 38 1.6C35 5 28 6.4 18 6.4H-14C-24 6.4-32 4-34 1Z" fill="#fff"/><path d="M-34 1C-25 3 10 4 38 1.6C35 5 28 6.4 18 6.4H-14C-24 6.4-32 4-34 1Z" fill="#d9d0e4"/><path d="M-33 1L-42-16H-35L-20-4.7Z" fill="#c5352c"/><path d="M-27 1L-40 6H-35L-18 2.4Z" fill="#c5352c"/><path d="M13 3L-10 23H-16L-5 3Z" fill="#c5352c"/><path d="M-19-1.2H24" stroke="#4b3f6b" stroke-width="1.7" stroke-dasharray="1.7 2.6"/><path d="M29-2.6H33L35-.6H30Z" fill="#4b3f6b"/></g>
    </g>
+  </svg>
+  <svg id="decke" preserveAspectRatio="none" aria-hidden="true">
    <g id="linien" mask="url(#ruhe)" aria-hidden="true"></g><path id="loch" aria-hidden="true"/><g id="deckel" aria-hidden="true"></g>
-   <rect id="dunkel" x="-1500" y="-5" width="3400" height="800" fill="url(#licht)" aria-hidden="true"/><path id="funke" aria-hidden="true"/>
+   <rect id="dunkel" x="-1500" y="-5" width="3400" height="800" fill="url(#licht)" aria-hidden="true"/><path id="glanz"/><path id="funke"/>
+  </svg>
+  <svg id="schatten" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg id="stueck" preserveAspectRatio="none">
    <g id="teil" role="button" tabindex="0" aria-label="Letztes Puzzleteil einsetzen"></g>
   </svg>
+  </div>
   <canvas id="wehen" aria-hidden="true"></canvas>
   <p id="frage">Du hast den ganzen Advent gepuzzelt.<span>Ein Teil fehlt noch.</span></p>
-  <div class="text"><h1 id="titel" tabindex="-1">Lust auf<br>Japan?</h1></div>
+  <div class="text"><h1 id="titel" tabindex="-1"><span>Lust auf </span><span>Japan?</span></h1></div>
   <div class="wahl"><p id="jz" aria-live="polite"></p><div id="zeiten" role="group" aria-label="Jahreszeit"></div><a id="unter" href="#schein-karte" aria-label="Zum Gutschein"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10L14 18L23 10"/></svg></a></div>
 </section>
 
@@ -339,7 +364,7 @@ const Z={fruehling:['Frühling','Kirschblüte, meist Ende März bis Anfang April
 $('zeiten').innerHTML=Object.keys(Z).map(k=>`<button id="z-${k}">${Z[k][0]}</button>`).join('');
 const zeit=k=>{if(!Object.hasOwn(Z,k))k='fruehling';B.dataset.s=k;$('jz').textContent=Z[k][1];
  for(const b of $('zeiten').children)b.setAttribute('aria-pressed',b.id==='z-'+k)};
-$('zeiten').onclick=e=>{const b=e.target.closest('button');if(b){mem.s=b.id.slice(2);zeit(mem.s);save();wehen()}};
+$('zeiten').onclick=e=>{const b=e.target.closest('button');if(b){mem.s=b.id.slice(2);zeit(mem.s);farbe();save();wehen()}};
 zeit(mem.s);
 
 /* Wünsche: jeder hat seinen eigenen Stempel */
@@ -359,65 +384,85 @@ $('schicken').onclick=async()=>{const text='Meine Wünsche für Japan: '+L.map(l
  try{await navigator.clipboard.writeText(text);$('schicken').textContent='Kopiert, jetzt einfügen und schicken'}catch{location.href='https://wa.me/?text='+encodeURIComponent(text)}};
 
 /* Das letzte Teil bringt das Licht: vom Teil aus wird das ganze Bild hell */
-let strahl=0,spaeter=0;const hell=r=>$('licht').setAttribute('r',r);
+let strahl=0,spaeter=0;const hell=(r,g=0)=>{$('licht').setAttribute('r',r);$('ring').setAttribute('r',r);$('glanz').setAttribute('opacity',g)};
 const dunkel=()=>{cancelAnimationFrame(strahl);clearTimeout(spaeter);hell(0);B.classList.remove('setzt')};
 const leuchte=()=>{navigator.vibrate?.(15);if(ruhig.matches)return hell(4000);
- const t0=performance.now(),weit=F.viewBox.baseVal.width+1300,s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/2000));hell(40+weit*q*q*(3-2*q));q<1?strahl=requestAnimationFrame(s):hell(4000)};strahl=requestAnimationFrame(s);
- spaeter=setTimeout(wehen,900)};
+ const t0=performance.now(),weit=F.viewBox.baseVal.width+1300,s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/2600));hell(P.m+weit*q**1.75,Math.min(1,q*8)*(1-q)**.8);q<1?strahl=requestAnimationFrame(s):hell(4000)};strahl=requestAnimationFrame(s);
+ spaeter=setTimeout(wehen,1100)};
 
 /* Puzzle: jede Zelle teilt sich die Kanten mit ihren Nachbarn */
-const F=$('bildflaeche'),T=$('teil');
-let P,pos,breite,lauf=0,uhren=[];
+const F=$('bildflaeche'),T=$('teil'),S=$('stueck'),SCH=$('schatten');
+let P,pos,lauf=0,uhren=[];
 const nase=(c,r)=>(c*7+r*5+c*r)%2?1:-1;
-const kante=(ax,ay,bx,by,nx,ny,s,m)=>{if(!s)return`L${bx} ${by}`;
+const kante=(ax,ay,bx,by,nx,ny,s,m)=>{if(!s)return` L${bx} ${by}`;
  const l=Math.hypot(bx-ax,by-ay),p=(t,h)=>{const u=.5+(t-.5)*m/l;return`${(ax+(bx-ax)*u+nx*h*s*m).toFixed(1)} ${(ay+(by-ay)*u+ny*h*s*m).toFixed(1)}`};
  return`L${p(.36,0)}C${p(.44,.01)} ${p(.42,.05)} ${p(.38,.11)}C${p(.32,.26)} ${p(.68,.26)} ${p(.62,.11)}C${p(.58,.05)} ${p(.56,.01)} ${p(.64,0)}L${bx} ${by}`};
-const stelle=(x,y,w)=>{pos=[x,y,w];T.setAttribute('transform',`translate(${x} ${y}) rotate(${w} ${P.cx} ${P.cy})`)};
+/* Lage des Teils: x, y, Winkel und Höhe h über dem Bild (0 liegt, 1 schwebt) */
+const LIEGT=.45,stelle=(x,y,w,h)=>{pos=[x,y,w,h];const k=P.k,t=(a,b)=>`translate(${(x*k+a).toFixed(2)}px,${(y*k+b).toFixed(2)}px) rotate(${w.toFixed(2)}deg) scale(${(1+.06*h).toFixed(4)})`;
+ S.style.transform=t(0,0);SCH.style.transform=t(9*h,18*h);SCH.style.opacity=Math.min(1,h*2.2)};
 const baue=()=>{
- breite=innerWidth;const k=F.getBoundingClientRect(),w=788*k.width/k.height,x0=195-w/2,n=Math.max(4,Math.round(w/97)),z=6,pw=w/n,ph=788/z,m=Math.min(pw,ph);
- F.setAttribute('viewBox',`${x0} 0 ${w} 788`);
+ const kb=$('szene').clientWidth,kh=$('szene').clientHeight,w=788*kb/kh,x0=195-w/2,n=Math.max(5,Math.round(w/(w<600?65:88))),z=9,pw=w/n,ph=788/z,m=Math.min(pw,ph);
+ for(const e of [F,$('decke'),S,SCH])e.setAttribute('viewBox',`${x0} 0 ${w} 788`);
  const form=(c,r)=>{const x=x0+c*pw,y=r*ph,X=x+pw,Y=y+ph;
   return`M${x} ${y}`+kante(x,y,X,y,0,1,r?nase(c,r):0,m)+kante(X,y,X,Y,1,0,c<n-1?nase(c+1,r+9):0,m)+kante(X,Y,x,Y,0,1,r<z-1?nase(c,r+1):0,m)+kante(x,Y,x,y,1,0,c?nase(c,r+9):0,m)+'Z'};
- const c0=Math.floor(n/2)-1,cx=x0+(c0+.5)*pw,cy=2.5*ph,f=form(c0,2),rest=[];
- for(let r=0;r<z;r++)for(let c=0;c<n;c++)if(c!==c0||r!==2)rest.push(form(c,r));
- P={cx,cy,sx:195-cx,sy:672-cy,m};
- $('flieger').setAttribute('transform',`translate(${cx} ${cy}) rotate(-8) translate(12 0) scale(.85)`);
- $('zl').setAttribute('transform',`translate(${x0} 0)`);$('zr').setAttribute('transform',`translate(${x0+w} 26)`);
- $('linien').innerHTML=[1,0].map(i=>`<path class="${i?'tief':'hoch'}" d="${rest.join('')}"/>`).join('');$('loch').setAttribute('d',f);$('funke').setAttribute('d',f);$('licht').setAttribute('cx',cx);$('licht').setAttribute('cy',cy);
+ const c0=Math.floor(n/2)-1,cx=x0+(c0+.5)*pw,cy=3.5*ph,f=form(c0,3),rest=[];
+ for(let r=0;r<z;r++)for(let c=0;c<n;c++)if(c!==c0||r!==3)rest.push([form(c,r),Math.hypot(x0+(c+.5)*pw-cx,(r+.5)*ph-cy)]);
+ const fern=Math.max(...rest.map(e=>e[1])),alle=rest.map(e=>e[0]).join('');
+ P={cx,cy,sx:195-cx,sy:672-cy,m,k:kh/788,kb,kh};S.style.transformOrigin=SCH.style.transformOrigin=`${(cx-x0)*P.k}px ${cy*P.k}px`;
+ $('flieger').setAttribute('transform',`translate(${cx} ${cy}) rotate(-8) scale(${(.0088*pw).toFixed(3)}) translate(12 0)`);
+ $('zl').setAttribute('transform',`translate(${x0} 0)`);$('zr').setAttribute('transform',`translate(${x0+w} 48)`);
+ $('linien').innerHTML=[1,0].map(i=>`<path class="${i?'tief':'hoch'}" d="${alle}"/>`).join('');$('glanz').setAttribute('d',(alle+f).replace(/ L/g,'M').replace(/Z/g,''));$('loch').setAttribute('d',f);$('funke').setAttribute('d',f);for(const e of [$('licht'),$('ring')]){e.setAttribute('cx',cx);e.setAttribute('cy',cy)}
  $('form').firstElementChild.setAttribute('d',f);
- $('deckel').innerHTML=rest.map(d=>`<path d="${d}"/>`).join('');
- T.innerHTML=`<g class="heben">${[[3,5,0],[5,9,5],[7,14,11]].map(([x,y,s])=>`<path class="schatten" d="${f}" stroke-width="${s}" transform="translate(${x} ${y})"/>`).join('')}<g clip-path="url(#form)"><use href="#bild"/></g><path class="rand" d="${f}"/></g>`;
- stelle(P.sx,P.sy,-10)};
-const leer=()=>{uhren.forEach(clearTimeout);uhren=[];lauf++;B.classList.remove('bereit','fertig');T.style.visibility='hidden';$('danach').inert=true;dunkel();baue()};
-const bereit=()=>{B.classList.add('bereit');T.style.visibility='';T.focus({preventScroll:true})};
-const lege=warte=>{const d=[...$('deckel').children].map(e=>[Math.random(),e]).sort((a,b)=>a[0]-b[0]);
- if(ruhig.matches){d.forEach(e=>e[1].classList.add('weg'));return bereit()}
- d.forEach((e,i)=>uhren.push(setTimeout(()=>e[1].classList.add('weg'),warte+i*2400/d.length)));
- uhren.push(setTimeout(bereit,warte+2700))};
-const gleite=(x,y,w,ende,dauer=420)=>{const [a,b,c]=pos,t0=performance.now(),id=++lauf,d=ruhig.matches?1:dauer;
- const s=t=>{if(id!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/d)),e=dauer>420?q*q*(3-2*q):1-(1-q)**3;stelle(a+(x-a)*e,b+(y-b)*e,c+(w-c)*e);q<1?requestAnimationFrame(s):ende?.()};requestAnimationFrame(s)};
-let drin=false;
-const setze=()=>{if(drin)return;drin=true;B.classList.add('setzt');gleite(0,0,0,()=>{B.classList.add('fertig');leuchte();B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})},500+900*Math.min(1,Math.hypot(pos[0],pos[1])/380))};
+ $('deckel').innerHTML=rest.map(([d,a])=>`<path d="${d}" style="--d:${Math.max(0,.88*(1-a/fern)+.12*Math.random()).toFixed(3)}"/>`).join('');
+ SCH.innerHTML=[0,5,11].map(s=>`<path d="${f}" stroke-width="${s}"/>`).join('');
+ T.innerHTML=`<g clip-path="url(#form)"><use href="#bild"/></g><path class="rand" d="${f}"/>`;
+ stelle(P.sx,P.sy,-10,LIEGT)};
+let drin=false,zu=false;
+const leer=()=>{uhren.forEach(clearTimeout);uhren=[];lauf++;drin=false;B.classList.remove('offen','bereit','gefasst','passt','fertig');$('deckel').classList.remove('weg');$('danach').inert=true;dunkel();baue()};
+const bereit=()=>{B.classList.add('bereit');T.focus({preventScroll:true})};
+const lege=warte=>{if(ruhig.matches){$('deckel').classList.add('weg');return bereit()}
+ uhren.push(setTimeout(()=>$('deckel').classList.add('weg'),warte),setTimeout(bereit,warte+2550))};
+/* Bewegung ab der aktuellen Lage; f(q) liefert die neue */
+const spiele=(dauer,f,ende)=>{const t0=performance.now(),id=++lauf,d=ruhig.matches?1:dauer;
+ const s=t=>{if(id!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/d));stelle(...f(q));q<1?requestAnimationFrame(s):ende?.()};requestAnimationFrame(s)};
+const raus=q=>1-(1-q)**3,sanft=q=>q*q*q*(q*(6*q-15)+10),teil=(q,a,b)=>Math.min(1,Math.max(0,(q-a)/(b-a)));
+/* Anheben mitten in der Bewegung übernehmen, damit nichts springt */
+const fasse=()=>{if(B.classList.contains('gefasst'))return;const [a,b=0]=(getComputedStyle(S).translate||'').split(' ').map(v=>parseFloat(v)||0);
+ B.classList.add('gefasst');stelle(pos[0]+a/P.k,pos[1]+b/P.k,pos[2],pos[3])};
+const zurueck=()=>{B.classList.remove('passt');const [a,b,c,h]=pos;spiele(620,q=>{const e=raus(q);return[a+(P.sx-a)*e,b+(P.sy-b)*e,c+(-10-c)*e,h+(LIEGT-h)*e]})};
+/* erst schwebend über die Lücke, dann absenken */
+const setze=()=>{if(drin)return;drin=true;fasse();B.classList.add('setzt');const [a,b,c,h]=pos,weg=Math.min(1,Math.hypot(a,b)/380),nah=weg<.3,an=nah?.6:.8;
+ spiele(460+940*weg,q=>{const e=(nah?raus:sanft)(teil(q,0,an)),z=teil(q,an-.12,1),bogen=nah?0:-26*weg*Math.sin(Math.PI*e);
+  return[a*(1-e)+bogen,b*(1-e),c*(1-e),(h+(1-h)*raus(teil(q,0,.35)))*(1-z*z*(3-2*z))]},
+ ()=>{B.classList.remove('passt');B.classList.add('fertig');leuchte();B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})})};
 let zug=null;
-T.onpointerdown=e=>{if(drin)return;e.preventDefault();lauf++;zug={x:e.clientX,y:e.clientY,p:pos,weit:0};T.setPointerCapture(e.pointerId)};
-T.onpointermove=e=>{if(!zug)return;const k=788/F.getBoundingClientRect().height,dx=(e.clientX-zug.x)*k,dy=(e.clientY-zug.y)*k;
- zug.weit=Math.max(zug.weit,Math.hypot(dx,dy));stelle(zug.p[0]+dx,zug.p[1]+dy,zug.weit>8?-3:-10)};
-T.onpointerup=()=>{if(!zug)return;const tipp=zug.weit<8;zug=null;
- tipp||Math.hypot(pos[0],pos[1])<P.m*.75?setze():gleite(P.sx,P.sy,-10)};
-T.onpointercancel=()=>{if(zug){zug=null;gleite(P.sx,P.sy,-10)}};
+const nahe=()=>Math.hypot(pos[0],pos[1])<Math.max(64,P.m*.75);
+T.onpointerdown=e=>{if(drin||zug||e.button)return;e.preventDefault();lauf++;fasse();zug={x:e.clientX,y:e.clientY,p:pos,weit:0};T.setPointerCapture(e.pointerId);
+ /* Winkel und Höhe folgen weich, die Lage bleibt am Finger */
+ const z=zug;let t0=performance.now();const s=t=>{if(zug!==z)return;const v=1-Math.exp(-Math.max(0,t-t0)/90);t0=t;
+  const w=z.weit>8?(nahe()?0:-4):-10;stelle(pos[0],pos[1],pos[2]+(w-pos[2])*v,pos[3]+(1-pos[3])*v);requestAnimationFrame(s)};requestAnimationFrame(s)};
+T.onpointermove=e=>{if(!zug)return;const dx=(e.clientX-zug.x)/P.k,dy=(e.clientY-zug.y)/P.k;
+ zug.weit=Math.max(zug.weit,Math.hypot(dx,dy));stelle(zug.p[0]+dx,zug.p[1]+dy,pos[2],pos[3]);B.classList.toggle('passt',nahe())};
+T.onpointerup=()=>{if(!zug)return;const tipp=zug.weit<8;zug=null;tipp||nahe()?setze():zurueck()};
+T.onpointercancel=()=>{if(zug){zug=null;zurueck()}};
 T.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setze()}};
-addEventListener('resize',()=>{if(innerWidth===breite)return;const da=B.classList.contains('bereit')||drin;baue();if(da)for(const e of $('deckel').children)e.classList.add('weg')});
+addEventListener('resize',()=>{const s=$('szene');if(s.clientWidth!==P.kb||s.clientHeight!==P.kh){zug=null;baue()}});
 leer();
 
 
 /* Öffnen */
+history.scrollRestoration='manual';
+const oben=()=>{if(B.classList.contains('zu'))scrollTo(0,0)};oben();addEventListener('pageshow',oben);
 const U=$('umschlag'),leiste=document.querySelector('meta[name=theme-color]');
-const farbe=()=>leiste.content=U.hidden?getComputedStyle(B).getPropertyValue('--h1').trim():'#faf9fd';
-U.onclick=()=>{if(U.classList.contains('auf'))return;U.classList.add('auf');$('inhalt').inert=false;lege(1450);
- setTimeout(()=>{U.hidden=true;U.style.display='none';farbe()},ruhig.matches?0:2150)};
+const farbe=()=>{const offen=U.classList.contains('auf');B.style.backgroundColor=offen?'var(--h1)':'';leiste.content=offen?getComputedStyle(B).getPropertyValue('--h1').trim():'#faf9fd'};
+U.onclick=()=>{if(zu||U.classList.contains('auf'))return;oben();U.classList.add('auf');B.classList.add('offen');$('inhalt').inert=false;lege(880);setTimeout(farbe,ruhig.matches?0:1050);
+ setTimeout(()=>{U.hidden=true;U.style.display='none'},ruhig.matches?0:1850)};
 /* Pfeil hüpft, bis der Gutschein zu sehen war */
 new IntersectionObserver((e,o)=>{if(B.classList.contains('fertig')&&e.some(x=>x.isIntersecting)){$('unter').classList.add('ruht');o.disconnect()}},{threshold:.25}).observe(document.querySelector('.karte'));
 $('unter').onclick=e=>{e.preventDefault();$('schein-karte').scrollIntoView({behavior:ruhig.matches?'auto':'smooth'})};
-$('nochmal').onclick=()=>{scrollTo(0,0);drin=false;leer();cancelAnimationFrame(wind);W.width=W.width;B.classList.add('zu');$('inhalt').inert=true;U.hidden=false;U.style.display='';farbe();U.classList.remove('auf');U.focus()};
+/* Der Umschlag schließt sich wieder, dahinter wird aufgeräumt */
+$('nochmal').onclick=()=>{if(zu)return;zu=true;scrollTo(0,0);B.classList.add('zu');$('inhalt').inert=true;U.hidden=false;U.style.display='';U.offsetWidth;U.classList.remove('auf');farbe();U.focus();
+ const auf=()=>{cancelAnimationFrame(wind);W.width=W.width;leer()};
+ if(ruhig.matches){auf();zu=false}else{setTimeout(auf,850);setTimeout(()=>zu=false,1450)}};
 }</script>
 </body></html>

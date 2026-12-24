@@ -364,7 +364,7 @@ const Z={fruehling:['Frühling','Kirschblüte, meist Ende März bis Anfang April
 $('zeiten').innerHTML=Object.keys(Z).map(k=>`<button id="z-${k}">${Z[k][0]}</button>`).join('');
 const zeit=k=>{if(!Object.hasOwn(Z,k))k='fruehling';B.dataset.s=k;$('jz').textContent=Z[k][1];
  for(const b of $('zeiten').children)b.setAttribute('aria-pressed',b.id==='z-'+k)};
-$('zeiten').onclick=e=>{const b=e.target.closest('button');if(b){mem.s=b.id.slice(2);zeit(mem.s);farbe();save();wehen()}};
+$('zeiten').onclick=e=>{const b=e.target.closest('button');if(b){mem.s=b.id.slice(2);zeit(mem.s);farbe(700);save();wehen()}};
 zeit(mem.s);
 
 /* Wünsche: jeder hat seinen eigenen Stempel */
@@ -434,7 +434,7 @@ const zurueck=()=>{B.classList.remove('passt');const [a,b,c,h]=pos;spiele(620,q=
 const setze=()=>{if(drin)return;drin=true;fasse();B.classList.add('setzt');const [a,b,c,h]=pos,weg=Math.min(1,Math.hypot(a,b)/380),nah=weg<.3,an=nah?.6:.8;
  spiele(460+940*weg,q=>{const e=(nah?raus:sanft)(teil(q,0,an)),z=teil(q,an-.12,1),bogen=nah?0:-26*weg*Math.sin(Math.PI*e);
   return[a*(1-e)+bogen,b*(1-e),c*(1-e),(h+(1-h)*raus(teil(q,0,.35)))*(1-z*z*(3-2*z))]},
- ()=>{B.classList.remove('passt');B.classList.add('fertig');leuchte();B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})})};
+ ()=>{B.classList.remove('passt');B.classList.add('fertig');leuchte();farbe(2200);B.classList.remove('zu');$('danach').inert=false;$('titel').focus({preventScroll:true})})};
 let zug=null;
 const nahe=()=>Math.hypot(pos[0],pos[1])<Math.max(64,P.m*.75);
 T.onpointerdown=e=>{if(drin||zug||e.button)return;e.preventDefault();lauf++;fasse();zug={x:e.clientX,y:e.clientY,p:pos,weit:0};T.setPointerCapture(e.pointerId);
@@ -454,14 +454,19 @@ leer();
 history.scrollRestoration='manual';
 const oben=()=>{if(B.classList.contains('zu'))scrollTo(0,0)};oben();addEventListener('pageshow',oben);
 const U=$('umschlag'),leiste=document.querySelector('meta[name=theme-color]');
-const farbe=()=>{const offen=U.classList.contains('auf');B.style.backgroundColor=offen?'var(--h1)':'';leiste.content=offen?getComputedStyle(B).getPropertyValue('--h1').trim():'#faf9fd'};
-U.onclick=()=>{if(zu||U.classList.contains('auf'))return;oben();U.classList.add('auf');B.classList.add('offen');$('inhalt').inert=false;lege(880);setTimeout(farbe,ruhig.matches?0:1050);
+/* Safari-Leisten: weiß beim Umschlag, dunkel beim Puzzle, Himmelsfarbe im fertigen Bild; immer weich überblendet */
+let ton=[250,249,253],tonlauf=0;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const farbe=(dauer=0)=>{const ziel=rgb(!U.classList.contains('auf')?'#faf9fd':B.classList.contains('fertig')?getComputedStyle(B).getPropertyValue('--h1').trim():'#251b40'),von=ton,id=++tonlauf,t0=performance.now();
+ const s=t=>{if(id!==tonlauf)return;const q=dauer&&!ruhig.matches?Math.min(1,Math.max(0,(t-t0)/dauer)):1,e=q*q*(3-2*q);ton=von.map((a,i)=>Math.round(a+(ziel[i]-a)*e));
+  leiste.content=B.style.backgroundColor=`rgb(${ton.join(', ')})`;if(q<1)requestAnimationFrame(s)};s(t0)};
+U.onclick=()=>{if(zu||U.classList.contains('auf'))return;oben();U.classList.add('auf');B.classList.add('offen');$('inhalt').inert=false;lege(880);setTimeout(farbe,ruhig.matches?0:550,1100);
  setTimeout(()=>{U.hidden=true;U.style.display='none'},ruhig.matches?0:1850)};
 /* Pfeil hüpft, bis der Gutschein zu sehen war */
 new IntersectionObserver((e,o)=>{if(B.classList.contains('fertig')&&e.some(x=>x.isIntersecting)){$('unter').classList.add('ruht');o.disconnect()}},{threshold:.25}).observe(document.querySelector('.karte'));
 $('unter').onclick=e=>{e.preventDefault();$('schein-karte').scrollIntoView({behavior:ruhig.matches?'auto':'smooth'})};
 /* Der Umschlag schließt sich wieder, dahinter wird aufgeräumt */
-$('nochmal').onclick=()=>{if(zu)return;zu=true;scrollTo(0,0);B.classList.add('zu');$('inhalt').inert=true;U.hidden=false;U.style.display='';U.offsetWidth;U.classList.remove('auf');farbe();U.focus();
+$('nochmal').onclick=()=>{if(zu)return;zu=true;scrollTo(0,0);B.classList.add('zu');$('inhalt').inert=true;U.hidden=false;U.style.display='';U.offsetWidth;U.classList.remove('auf');farbe(800);U.focus();
  const auf=()=>{cancelAnimationFrame(wind);W.width=W.width;leer()};
  if(ruhig.matches){auf();zu=false}else{setTimeout(auf,850);setTimeout(()=>zu=false,1450)}};
 }</script>

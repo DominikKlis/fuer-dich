@@ -179,8 +179,8 @@ body:not(.fertig) :is(.text,.wahl){visibility:hidden}
 @media(min-width:700px){#lust{grid-template-columns:repeat(5,1fr);gap:40px 16px}#lust svg{width:100px}#lust button{font-size:17px}}
 
 /* läuft in die Seitenfarbe aus: genau die zeigt Safari unter dem Seitenende */
-.ende{position:relative;overflow:hidden;background:linear-gradient(var(--front),transparent);color:#fff;text-align:center;padding:72px 24px 80px}
-.ende .schleife{display:block;width:190px;margin:0 auto 34px}
+.ende{position:relative;overflow:hidden;background:linear-gradient(var(--front),transparent);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--kopf) + 100lvh);padding:calc(var(--kopf) + 56px) 24px 72px}
+.ende .schleife{display:block;flex:none;width:min(62vw,300px,38svh);margin:0 0 44px}
 .ende p{font:500 clamp(28px,7.8vw,42px)/1.3 var(--mincho);text-wrap:balance}
 .ende button{margin-top:30px;min-height:48px;padding:0 24px;border:1px solid #ffffff80;border-radius:24px;font-weight:500;transition:background-color .2s,color .2s}
 .ende :focus-visible{outline-color:#fff}
